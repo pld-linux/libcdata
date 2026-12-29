@@ -4,13 +4,13 @@
 Summary:	Library for cross-platform C generic data functions
 Summary(pl.UTF-8):	Biblioteka wieloplatformowych funkcji ogólnej obsługi danych w C
 Name:		libcdata
-Version:	20260520
+Version:	20260703
 Release:	1
 License:	LGPL v3+
 Group:		Libraries
 #Source0Download: https://github.com/libyal/libcdata/releases
 Source0:	https://github.com/libyal/libcdata/releases/download/%{version}/%{name}-alpha-%{version}.tar.gz
-# Source0-md5:	4f9ad65ee4abb639b8c169bc275d68a4
+# Source0-md5:	eb4374a4a253a65a76100473b2d28653
 URL:		https://github.com/libyal/libcdata/
 BuildRequires:	autoconf >= 2.71
 BuildRequires:	automake >= 1.6
@@ -19,8 +19,8 @@ BuildRequires:	libcerror-devel >= %{libcerror_ver}
 BuildRequires:	libcthreads-devel >= %{libcthreads_ver}
 BuildRequires:	libtool >= 2:2
 BuildRequires:	pkgconfig
-Requires:	libcerror >= %{libcerror_ver}
-Requires:	libcthreads >= %{libcthreads_ver}
+Requires:	libcerror%{?_isa} >= %{libcerror_ver}
+Requires:	libcthreads%{?_isa} >= %{libcthreads_ver}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -34,9 +34,9 @@ danych w C.
 Summary:	Header files for libcdata library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libcdata
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libcerror-devel >= %{libcerror_ver}
-Requires:	libcthreads-devel >= %{libcthreads_ver}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libcerror-devel%{?_isa} >= %{libcerror_ver}
+Requires:	libcthreads-devel%{?_isa} >= %{libcthreads_ver}
 
 %description devel
 Header files for libcdata library.
@@ -48,7 +48,7 @@ Pliki nagłówkowe biblioteki libcdata.
 Summary:	Static libcdata library
 Summary(pl.UTF-8):	Statyczna biblioteka libcdata
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libcdata library.
